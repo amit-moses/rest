@@ -13,23 +13,18 @@ from django.conf import settings
 from django.core.mail import EmailMessage, get_connection
 from datetime import datetime
 
-from firebase_admin import storage
+import cloudinary.uploader
 from datetime import datetime
 
 def upload_image(imagefile, old_image=None):
-    bucket = storage.bucket()
     mypath ='a'+ str(int(datetime.now().timestamp()))
-    blob = bucket.blob(mypath)  
-    blob.upload_from_file(imagefile,content_type='image/jpg')
-    blob.make_public()
+    cloudinary.uploader.upload(imagefile, public_id=mypath)
     if old_image and old_image != 'default':
         delete_image(old_image)
-    return blob.name 
+    return mypath
 
 def delete_image(name):
-    bucket = storage.bucket()
-    blob = bucket.blob(name)
-    blob.delete()
+    cloudinary.uploader.destroy(name)
 
 
 @api_view(['GET', 'POST'])

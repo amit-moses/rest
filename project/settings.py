@@ -181,7 +181,10 @@ EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_PASSWORD_16')
 DEFAULT_FROM_EMAIL = os.environ.get('EMAIL')
 
 
-import json
-from firebase_admin import credentials,initialize_app
-cred = credentials.Certificate(json.loads(os.environ.get('FIREBASE_CONFIG')))
-initialize_app(cred, {'storageBucket': 'shop-react-a.appspot.com'})
+import cloudinary
+cloudinary.config(
+    cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME'),
+    api_key=os.environ.get('CLOUDINARY_API_KEY'),
+    api_secret=os.environ.get('CLOUDINARY_API_SECRET'),
+    secure=True,
+)

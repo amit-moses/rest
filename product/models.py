@@ -1,7 +1,7 @@
 from django.db import models
 from django.utils import timezone
 from django.contrib.auth.models import User
-from firebase_admin import storage
+import cloudinary.uploader
 
 
 class Category(models.Model):
@@ -24,9 +24,7 @@ class Product(models.Model):
         print(f"Deleting instance with name: {self.name}")
 
         if self.image and self.image != 'default':
-            bucket = storage.bucket()
-            blob = bucket.blob(self.image)
-            blob.delete()
+            cloudinary.uploader.destroy(self.image)
         # Perform the actual delete operation
         super(Product, self).delete(*args, **kwargs)
 
